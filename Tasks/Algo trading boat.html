@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Algo Trading Bot with Limits</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1976d2;
+        }
+
+        .controls {
+            max-width: 500px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px #ccc;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0d47a1;
+        }
+
+        .output {
+            background: white;
+            padding: 15px;
+            max-width: 700px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 8px #ccc;
+            white-space: pre-line;
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📈 Algo Trading Bot</h1>
+
+<div class="controls">
+    <label>Lower Limit (BUY below this price)</label>
+    <input type="number" id="lowerLimit" value="90">
+
+    <label>Upper Limit (SELL above this price)</label>
+    <input type="number" id="upperLimit" value="110">
+
+    <label>Total Rounds</label>
+    <input type="number" id="rounds" value="20">
+
+    <button onclick="runBot()">Run Trading Bot</button>
+</div>
+
+<div class="output" id="result"></div>
+
+<script>
+    let balance = 1000;
+    let stockPrice = 100;
+    let holdings = 0;
+
+    // Generate random stock price
+    function updatePrice() {
+        return Math.floor(Math.random() * (120 - 80 + 1)) + 80;
+    }
+
+    // Decide action using USER limits
+    function decideAction(price, lower, upper) {
+        if (price < lower && balance >= price) {
+            return "BUY";
+        } else if (price > upper && holdings > 0) {
+            return "SELL";
+        } else {
+            return "HOLD";
+        }
+    }
+
+    // Execute trade
+    function trade(action, price) {
+        if (action === "BUY") {
+            balance -= price;
+            holdings += 1;
+        } else if (action === "SELL") {
+            balance += price;
+            holdings -= 1;
+        }
+    }
+
+    // Run Simulation
+    function runBot() {
+        let output = "";
+
+        // Get user inputs
+        const lower = Number(document.getElementById("lowerLimit").value);
+        const upper = Number(document.getElementById("upperLimit").value);
+        const totalRounds = Number(document.getElementById("rounds").value);
+
+        // Validation
+        if (lower >= upper) {
+            alert("Lower limit must be less than Upper limit!");
+            return;
+        }
+
+        // Reset values
+        balance = 1000;
+        holdings = 0;
+
+        for (let round = 1; round <= totalRounds; round++) {
+            stockPrice = updatePrice();
+            let action = decideAction(stockPrice, lower, upper);
+            trade(action, stockPrice);
+
+            output +=
+                "Round " + round +
+                ": Stock Price = " + stockPrice +
+                " → Action = " + action +
+                " → Balance = " + balance +
+                ", Holdings = " + holdings + "\n";
+        }
+
+        document.getElementById("result").innerText = output;
+    }
+</script>
+
+</body>
+</html>

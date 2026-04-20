@@ -1,0 +1,22 @@
+body{
+    background-color: pink;
+}
+*{
+    color: purple;
+} 
+hr{
+    border: none ;
+    height: 2px;
+    background-color: purple;
+}
+/* body {
+    background-image: url('background.jpg');
+    background-size: cover; 
+    background-repeat: no-repeat; 
+    background-position: center; 
+
+    text-align: center;
+}
+table{
+    text-align: center;
+}  */
