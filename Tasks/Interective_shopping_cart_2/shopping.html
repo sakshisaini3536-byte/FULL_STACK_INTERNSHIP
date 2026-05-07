@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Shopping Cart</title>
+    <link rel="stylesheet" href="web.css">
+</head>
+<body>
+    <main class="app">
+        <section class="top-bar">
+            <div>
+                <p class="eyebrow">Client-side cart</p>
+                <h1>Interactive Shopping Cart</h1>
+            </div>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search products..."
+                oninput="filterProducts()"
+            >
+        </section>
+
+        <section class="layout">
+            <div class="products-section">
+                <h2>Products</h2>
+                <div id="productList" class="product-grid"></div>
+            </div>
+
+            <aside class="cart-section">
+                <h2>Your Cart</h2>
+                <div id="cartItems" class="cart-items"></div>
+
+                <div class="cart-summary">
+                    <p>Total Items: <span id="totalItems">0</span></p>
+                    <p>Total Price: Rs. <span id="totalPrice">0</span></p>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script src="cart.js"></script>
+</body>
+</html>

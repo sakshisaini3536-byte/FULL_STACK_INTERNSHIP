@@ -1,0 +1,165 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #172033;
+    background: #eef3f8;
+}
+
+.container {
+    width: min(1100px, 94%);
+    margin: 0 auto;
+    padding: 30px 0;
+}
+
+.header,
+.profile-card,
+.panel,
+.log-section {
+    border: 1px solid #d7e0ea;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.header {
+    margin-bottom: 18px;
+    padding: 24px;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: #0b7a75;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 10px;
+    font-size: 34px;
+}
+
+h2 {
+    margin-bottom: 14px;
+    font-size: 21px;
+}
+
+.profile-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    align-items: flex-start;
+    margin-bottom: 18px;
+    padding: 20px;
+}
+
+.profile-output {
+    display: grid;
+    gap: 8px;
+}
+
+.profile-line {
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #f8fafc;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.panel,
+.log-section {
+    padding: 18px;
+}
+
+input,
+select {
+    width: 100%;
+    height: 42px;
+    margin-bottom: 10px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #0b7a75;
+    box-shadow: 0 0 0 3px rgba(11, 122, 117, 0.14);
+}
+
+button {
+    min-height: 42px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 6px;
+    color: #ffffff;
+    background: #0b7a75;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #08635f;
+}
+
+.danger {
+    background: #c0392b;
+}
+
+.danger:hover {
+    background: #9f2f24;
+}
+
+.message-box {
+    display: grid;
+    gap: 10px;
+}
+
+.message {
+    padding: 12px;
+    border-left: 4px solid #0b7a75;
+    border-radius: 6px;
+    background: #f8fafc;
+}
+
+.message.error {
+    color: #c0392b;
+    border-left-color: #c0392b;
+}
+
+.method {
+    font-weight: 800;
+    color: #0b7a75;
+}
+
+@media (max-width: 760px) {
+    .profile-card {
+        flex-direction: column;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        width: 100%;
+    }
+}

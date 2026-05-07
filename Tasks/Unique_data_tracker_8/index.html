@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unique Data Tracker and ID Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <section class="header">
+            <p class="eyebrow">JavaScript Set, Map, Generator Task</p>
+            <h1>Unique Data Tracker and ID Generator System</h1>
+            <p>Add unique users, update their data, search by ID, and generate automatic IDs.</p>
+        </section>
+
+        <section class="grid">
+            <div class="panel">
+                <h2>Add User</h2>
+                <input type="email" id="emailInput" placeholder="Enter user email">
+                <button onclick="addUserFromInput()">Add User</button>
+            </div>
+
+            <div class="panel">
+                <h2>Update User Data</h2>
+                <input type="email" id="updateEmailInput" placeholder="User email">
+                <input type="number" id="scoreInput" placeholder="Score">
+                <input type="text" id="levelInput" placeholder="Level">
+                <button onclick="updateUserDataFromInput()">Update Data</button>
+            </div>
+
+            <div class="panel">
+                <h2>Search User By ID</h2>
+                <input type="text" id="searchIdInput" placeholder="Example: U001">
+                <button onclick="searchUserFromInput()">Search User</button>
+            </div>
+
+            <div class="panel">
+                <h2>Remove User</h2>
+                <input type="email" id="removeEmailInput" placeholder="User email">
+                <button class="danger" onclick="removeUserFromInput()">Remove User</button>
+            </div>
+        </section>
+
+        <section class="actions">
+            <button onclick="loadSampleData()">Load Sample Data</button>
+            <button class="secondary" onclick="resetSystem()">Reset System</button>
+        </section>
+
+        <section class="output-section">
+            <h2>System Messages</h2>
+            <div id="messageBox" class="message-box"></div>
+
+            <h2>All User Data</h2>
+            <div id="userOutput" class="user-output"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

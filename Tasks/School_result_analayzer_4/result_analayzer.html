@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Result Analyzer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0b7a75;
+        }
+
+        .box {
+            background-color: #f9fbfd;
+            border-left: 5px solid #0b7a75;
+            padding: 15px;
+            margin: 14px 0;
+            border-radius: 5px;
+        }
+
+        .box h3 {
+            margin-top: 0;
+        }
+
+        .result {
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>School Result Analyzer</h1>
+
+        <div id="output"></div>
+    </div>
+
+    <script>
+        const output = document.getElementById("output");
+
+        function showResult(title, result) {
+            output.innerHTML += `
+                <div class="box">
+                    <h3>${title}</h3>
+                    <p class="result">${result}</p>
+                </div>
+            `;
+        }
+
+        const students = ["Rahul", "Priya", "Aman", "Rahul", "Neha"];
+        const marks = [25, 35, 45, 60, 75];
+
+        showResult("Students List", students.join(", "));
+        showResult("Marks List", marks.join(", "));
+
+        const firstRahulIndex = students.indexOf("Rahul");
+        showResult("indexOf()", "First Rahul is at index " + firstRahulIndex);
+
+        const lastRahulIndex = students.lastIndexOf("Rahul");
+        showResult("lastIndexOf()", "Last Rahul is at index " + lastRahulIndex);
+
+        const isNehaEnrolled = students.includes("Neha");
+        showResult("includes()", "Neha is enrolled → " + isNehaEnrolled);
+
+        const firstPassingMarks = marks.find(function(mark) {
+            return mark > 40;
+        });
+        showResult("find()", "First passing marks → " + firstPassingMarks);
+
+        const firstPassingIndex = marks.findIndex(function(mark) {
+            return mark > 40;
+        });
+        showResult("findIndex()", "First passing student index → " + firstPassingIndex);
+
+        const lastAbove50 = marks.findLast(function(mark) {
+            return mark > 50;
+        });
+        showResult("findLast()", "Last student scoring above 50 → " + lastAbove50);
+
+        const lastPassingIndex = marks.findLastIndex(function(mark) {
+            return mark > 40;
+        });
+        showResult("findLastIndex()", "Last passing student index → " + lastPassingIndex);
+    </script>
+
+</body>
+</html>

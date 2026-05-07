@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Bookstore Array Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0b7a75;
+        }
+
+        .step {
+            background-color: #f9fbfd;
+            border-left: 5px solid #0b7a75;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .step h3 {
+            margin-top: 0;
+        }
+
+        .result {
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Online Bookstore Array Management</h1>
+
+        <div id="output"></div>
+    </div>
+
+    <script>
+        const output = document.getElementById("output");
+
+        function showStep(title, result) {
+            output.innerHTML += `
+                <div class="step">
+                    <h3>${title}</h3>
+                    <p class="result">${result}</p>
+                </div>
+            `;
+        }
+
+        let books = ["Math", "Science", "English"];
+
+        showStep("1. Initial Book List", books.join(", "));
+
+        books.push("Computer");
+        showStep("2. Add Book Using push()", books.join(", "));
+
+        books.unshift("History");
+        showStep("3. Add Book Using unshift()", books.join(", "));
+
+        books.pop();
+        showStep("4. Remove Last Book Using pop()", books.join(", "));
+
+        books.shift();
+        showStep("5. Remove First Book Using shift()", books.join(", "));
+
+        books.splice(1, 1);
+        showStep("6. Delete Specific Book Using splice()", books.join(", "));
+
+        let newArrivals = ["Geography", "Hindi", "Economics"];
+        books = books.concat(newArrivals);
+        showStep("7. Merge New Arrivals Using concat()", books.join(", "));
+
+        books.copyWithin(1, 3, 5);
+        showStep("8. Copy Part of List Using copyWithin()", books.join(", "));
+
+        let categories = [
+            ["School Books", "College Books"],
+            ["Programming Books", "Story Books"],
+            ["Exam Preparation Books"]
+        ];
+
+        let flatCategories = categories.flat();
+        showStep("9. Flatten Categories Using flat()", flatCategories.join(", "));
+
+        let displayBooks = books.slice(0, 3);
+        showStep("10. Display Small Section Using slice()", displayBooks.join(", "));
+
+        showStep("11. Convert Book List Using toString()", books.toString());
+
+        showStep("12. Convert Book List Using join()", books.join(" | "));
+
+        showStep("13. Total Number of Books Using length", books.length);
+
+        books[0] = "Advanced Math";
+        showStep("14. Replace Book By Changing Index", books.join(", "));
+
+        let bookPositions = "";
+
+        books.forEach(function(book, index) {
+            bookPositions += `Position ${index}: ${book}<br>`;
+        });
+
+        showStep("15. Display Books Using forEach()", bookPositions);
+    </script>
+
+</body>
+</html>

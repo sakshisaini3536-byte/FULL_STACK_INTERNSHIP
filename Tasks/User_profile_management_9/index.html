@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <section class="header">
+            <p class="eyebrow">HTTP Methods Task</p>
+            <h1>User Profile Management System</h1>
+            <p>Learn GET, POST, PUT, PATCH, and DELETE using a mini user profile dashboard.</p>
+        </section>
+
+        <section class="profile-card">
+            <div>
+                <h2>Current User Profile</h2>
+                <div id="profileOutput" class="profile-output"></div>
+            </div>
+            <button onclick="viewProfile()">GET: View Profile</button>
+        </section>
+
+        <section class="grid">
+            <div class="panel">
+                <h2>POST: Create Profile</h2>
+                <input type="text" id="createName" placeholder="Name">
+                <input type="number" id="createAge" placeholder="Age">
+                <input type="text" id="createRole" placeholder="Role">
+                <button onclick="createProfile()">Create Profile</button>
+            </div>
+
+            <div class="panel">
+                <h2>PUT: Update Full Profile</h2>
+                <input type="text" id="putName" placeholder="New name">
+                <input type="number" id="putAge" placeholder="New age">
+                <input type="text" id="putRole" placeholder="New role">
+                <button onclick="updateFullProfile()">Update Full Profile</button>
+            </div>
+
+            <div class="panel">
+                <h2>PATCH: Update One Field</h2>
+                <select id="patchField">
+                    <option value="name">Name</option>
+                    <option value="age">Age</option>
+                    <option value="role">Role</option>
+                </select>
+                <input type="text" id="patchValue" placeholder="New value">
+                <button onclick="updateOneField()">Update One Field</button>
+            </div>
+
+            <div class="panel">
+                <h2>DELETE: Delete Profile</h2>
+                <p>This removes the user from the mock backend and updates the UI instantly.</p>
+                <button class="danger" onclick="deleteProfile()">Delete Profile</button>
+            </div>
+        </section>
+
+        <section class="log-section">
+            <h2>API Activity Log</h2>
+            <div id="messageBox" class="message-box"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
